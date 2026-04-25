@@ -1,26 +1,55 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #FFF9EE;
+  --brown: #75452F;
+  --brown-light: rgba(117, 69, 47, 0.7);
+  --brown-pale: rgba(117, 69, 47, 0.2);
+  --hover-bg: #F9EED8;
+  --brown-dark: #4A2A18;
+  --font-inria: var(--font-inria, 'Georgia', serif);
+  --font-roboto: var(--font-roboto, 'Arial', sans-serif);
+  --font-playfair: var(--font-playfair, 'Georgia', serif);
+  --base-100: #272727;
+  --base-80: #525252;
+  --base-60: #8C8C8C;
+  --base-40: #D4D4D4;
+  --dark: #0A142F;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html, body {
+  background-color: var(--bg);
+  color: var(--brown);
+  font-family: var(--font-inria), 'Georgia', serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ── Navbar ── */
+.nav-link {
+  color: var(--brown);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  transition: opacity 0.2s;
+  text-decoration: none;
+  cursor: pointer;
+  font-family: var(--font-inria), 'Georgia', serif;
+}
+.nav-link:hover { opacity: 0.6; }
+.nav-link.active {
+  font-weight: 700;
+  background-color: var(--hover-bg);
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+}
+
+/* ── Footer ── */
+.footer-main {
+  background-color: #FFFFFF;
+  color: var(--dark);
 }
